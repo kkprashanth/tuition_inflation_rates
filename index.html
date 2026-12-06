@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Did tuition outrun inflation?</title>
+  <meta name="description" content="Ten years of published prices at 10 US public universities, scraped from official documents, cleaned without guessing, and compared with CPI.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --navy: #1b2a4a;
+  --navy-2: #24365e;
+  --gold: #d98e04;
+  --red: #b4412f;
+  --ink: #1f2430;
+  --muted: #5f6b7d;
+  --line: #e3e7ee;
+  --paper: #ffffff;
+  --tint: #f4f6fa;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: "Inter", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--serif);
+       font-size: 19px; line-height: 1.7; }
+
+/* ---------- hero ---------- */
+.hero { background: var(--navy); color: #fff; padding: 72px 24px 56px; }
+.hero-inner { max-width: 760px; margin: 0 auto; }
+.kicker { font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: .12em;
+          text-transform: uppercase; color: var(--gold); margin: 0 0 14px; }
+.hero h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(32px, 5vw, 46px); line-height: 1.15;
+           margin: 0 0 18px; }
+.dek { font-size: 21px; line-height: 1.5; color: #d6dcea; margin: 0 0 22px; }
+.byline { font-family: var(--sans); font-size: 14px; color: #aab4c8; margin: 0; }
+
+/* ---------- article ---------- */
+.post { max-width: 760px; margin: 0 auto; padding: 48px 24px 24px; }
+.post h2 { font-family: var(--sans); font-size: 26px; font-weight: 700; color: var(--navy);
+           margin: 64px 0 16px; line-height: 1.25; }
+.post h3 { font-family: var(--sans); font-size: 20px; font-weight: 600; color: var(--navy);
+           margin: 40px 0 10px; }
+.post p { margin: 0 0 20px; }
+.post a { color: var(--navy-2); text-decoration-color: var(--gold); text-underline-offset: 3px; }
+.post strong { font-weight: 600; }
+.post ul, .post ol { padding-left: 1.3em; margin: 0 0 22px; }
+.post li { margin-bottom: 8px; }
+.post hr { border: 0; border-top: 1px solid var(--line); margin: 56px 0 32px; }
+.post code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: .82em;
+             background: var(--tint); padding: 2px 6px; border-radius: 4px; }
+
+.lead { font-size: 21px; }
+
+.question { margin: 28px 0 32px; padding: 22px 26px; background: var(--tint); border-radius: 10px;
+            font-family: var(--sans); font-size: 18px; font-weight: 600; line-height: 1.5; color: var(--navy); }
+
+/* ---------- stat cards ---------- */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin: 28px 0 12px; }
+.stat { background: var(--tint); border-radius: 12px; padding: 18px 18px 16px; }
+.stat .num { font-family: var(--serif); font-size: 36px; font-weight: 600; line-height: 1.1; color: var(--navy); }
+.stat .num.gold { color: var(--gold); }
+.stat .num.red { color: var(--red); }
+.stat .label { font-family: var(--sans); font-size: 14px; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+
+/* ---------- key findings box ---------- */
+.tldr { background: var(--navy); color: #fff; border-radius: 14px; padding: 26px 30px; margin: 36px 0; }
+.tldr h2 { color: var(--gold); margin: 0 0 12px; font-size: 15px; letter-spacing: .1em; text-transform: uppercase; }
+.tldr ul { margin: 0; padding-left: 1.1em; }
+.tldr li { margin-bottom: 10px; font-size: 18px; }
+.tldr strong { color: #fff; }
+
+/* ---------- figures ---------- */
+figure { margin: 32px -40px 36px; padding: 0; }
+figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px;
+             background: #fff; padding: 12px; box-shadow: 0 6px 24px rgba(27, 42, 74, .07); }
+figcaption { font-family: var(--sans); font-size: 14px; line-height: 1.5; color: var(--muted);
+             margin: 12px 40px 0; }
+@media (max-width: 860px) { figure { margin-left: 0; margin-right: 0; } figcaption { margin: 10px 0 0; } }
+
+/* ---------- callout ---------- */
+.callout { border-radius: 10px; padding: 18px 22px; margin: 26px 0; background: #fff7e8;
+           font-family: var(--sans); font-size: 16px; line-height: 1.55; }
+.callout strong { color: #8a5a00; }
+
+/* ---------- tables ---------- */
+.post table { width: 100%; border-collapse: collapse; margin: 22px 0 30px; font-family: var(--sans);
+              font-size: 15px; line-height: 1.45; }
+.post th { text-align: left; font-weight: 600; color: var(--navy); border-bottom: 2px solid var(--navy);
+           padding: 10px 12px; }
+.post td { border-bottom: 1px solid var(--line); padding: 10px 12px; vertical-align: top; }
+.post tbody tr:nth-child(even) td { background: #fafbfd; }
+.post td:last-child, .post th:last-child { text-align: right; }
+.table-wrap { overflow-x: auto; }
+
+/* ---------- pipeline steps ---------- */
+.steps { counter-reset: step; list-style: none; padding: 0; margin: 24px 0; }
+.steps li { counter-increment: step; position: relative; padding: 4px 0 14px 56px; }
+.steps li::before { content: counter(step); position: absolute; left: 0; top: 2px; width: 36px; height: 36px;
+                    border-radius: 50%; background: var(--navy); color: #fff; font-family: var(--sans);
+                    font-weight: 600; font-size: 16px; display: flex; align-items: center; justify-content: center; }
+
+/* ---------- limits grid ---------- */
+.limits { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin: 24px 0; }
+.limit { background: var(--tint); border-radius: 12px; padding: 18px 20px; font-family: var(--sans);
+         font-size: 15px; line-height: 1.5; }
+.limit strong { display: block; color: var(--red); font-size: 16px; margin-bottom: 4px; }
+
+/* ---------- footer ---------- */
+.site-footer { max-width: 760px; margin: 40px auto 0; padding: 24px 24px 60px; border-top: 1px solid var(--line);
+               font-family: var(--sans); font-size: 13px; line-height: 1.6; color: var(--muted); }
+
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="kicker">DATA602 · Data-centric analysis</p>
+      <h1>Did tuition outrun inflation?</h1>
+      <p class="dek">Ten years of published prices at 10 US public universities, scraped from official documents, cleaned without guessing, and compared with CPI.</p>
+      <p class="byline">Abhay Nagar · Pranavi Settyvari · Soham Kakad · Prashanth Kothandaraman Kalanidhi — Group 10 · December 2026</p>
+    </div>
+  </header>
+  <main class="post">
+    <p class="lead">“College keeps getting more expensive” is one of those statements everyone agrees with. In dollars, it’s true. But a price that rises 2% a year while everything else rises 3.5% is quietly getting <em>cheaper</em>. So we asked a narrower question.</p>
+
+<div class="question">How did published undergraduate and graduate tuition at US public universities grow over the last ten fiscal years, by residency and enrollment status, compared with general inflation?</div>
+
+<p>To answer it, we built our own dataset from official university documents and joined it to the Bureau of Labor Statistics Consumer Price Index.</p>
+<div class="stats">
+  <div class="stat"><div class="num">10</div><div class="label">public universities</div></div>
+  <div class="stat"><div class="num">1,958</div><div class="label">published prices</div></div>
+  <div class="stat"><div class="num">251</div><div class="label">price series over time</div></div>
+  <div class="stat"><div class="num">24</div><div class="label">automatic quality checks, all passed</div></div>
+</div>
+
+<div class="tldr">
+  <h2>Key findings</h2>
+  <ul>
+    <li>Over the same years, <strong>tuition grew more slowly than inflation</strong>: undergraduate prices 2.48% a year vs 3.47% for CPI (<strong>−0.95% a year</strong> in real terms); graduate prices 2.15% vs 3.31% (<strong>−1.13%</strong>).</li>
+    <li>Tuition <strong>kept pace until FY2021</strong>. The 2021–23 inflation surge pulled CPI ahead and tuition never caught up.</li>
+    <li><strong>Out-of-state undergraduate prices grew fastest</strong>: 2.90% a year vs 2.21% in-state.</li>
+    <li>Averages hide very different strategies: Purdue held most rates flat, while some professional programs grew 5–6.5% a year.</li>
+  </ul>
+</div>
+
+<h2>What we found</h2>
+<h3>1. Tuition tracked inflation until 2021, then fell behind</h3>
+<figure>
+  <img src="tuition-index-vs-cpi.png" alt="Line chart: average flat-annual tuition index for undergraduate and graduate prices against CPI-U, FY2017 to FY2026, all starting at 100">
+  <figcaption>Average flat-annual tuition index (each series’ first year = 100) against CPI-U indexed to FY2017. CPI stops at FY2025 because FY2026 has only 11 published months.</figcaption>
+</figure>
+
+<p>From FY2017 to FY2021 the average tuition index (about 112) ran slightly <em>above</em> CPI (108). Then inflation surged: CPI reached 116 in FY2022 and 131 in FY2025, while tuition kept its usual pace and reached about 120 for undergraduates and 122 for graduate programs by FY2025.</p>
+<div class="callout"><strong>Read FY2026 with caution.</strong> The tuition lines jump in FY2026, but there is no CPI point to compare against, and the set of price series changes that year (Purdue has no FY2026 document). Comparing the FY2026 tuition endpoint with the FY2025 CPI endpoint would compare different years, so we don’t.</div>
+
+<h3>2. Over the same years, real growth was negative</h3>
+<figure>
+  <img src="cagr-nominal-cpi-real.png" alt="Bar charts: nominal growth by level and residency, and nominal vs CPI vs real annual growth by student level">
+  <figcaption>Left: average nominal annual growth by level and residency. Right: nominal, CPI and real annual growth, computed for each price series over the same years.</figcaption>
+</figure>
+
+<p>To compare like with like, we computed compound annual growth for each of the 251 series over the years where CPI is complete, then averaged across series. This gives every price equal weight, so Michigan’s 94 prices a year don’t drown out Iowa’s two.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Tuition growth / yr</th>
+<th>CPI / yr</th>
+<th>Real growth / yr</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Undergraduate</td>
+<td>2.48%</td>
+<td>3.47%</td>
+<td><strong>−0.95%</strong></td>
+</tr>
+<tr>
+<td>Graduate</td>
+<td>2.15%</td>
+<td>3.31%</td>
+<td><strong>−1.13%</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Out-of-state undergraduate prices grew fastest in nominal terms (2.90% a year vs 2.21% in-state). For graduate programs the pattern reverses slightly: 2.24% out-of-state vs 2.45% in-state.</p>
+<h3>3. The average hides very different strategies</h3>
+<figure>
+  <img src="fastest-slowest-series.png" alt="Bar chart of the fastest- and slowest-growing price series by nominal annual growth">
+  <figcaption>Price series with at least three observed years, ranked by nominal annual growth.</figcaption>
+</figure>
+
+<p>Purdue’s published rates were flat across the six years we observed. At the other end, professional programs such as Michigan’s Pharm.D. and M.D. and Wisconsin’s business master’s and undergraduate nursing grew 5–6.5% a year, well above inflation. One University of Maryland online master’s program fell 8.4% a year. No single average describes all of these.</p>
+<h2>How we built the dataset</h2>
+<p>No ready-made dataset covers program-level tuition at this detail, so we collected it from the source. Every university publishes prices differently, and that turned out to be the main engineering problem.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>University</th>
+<th>Source format</th>
+<th>Records</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>University of Michigan–Ann Arbor</td>
+<td>10-year history PDF</td>
+<td>940</td>
+</tr>
+<tr>
+<td>University of Maryland, College Park</td>
+<td>Annual schedule PDFs</td>
+<td>506</td>
+</tr>
+<tr>
+<td>Purdue University West Lafayette</td>
+<td>Fee summary PDFs, two years each</td>
+<td>206</td>
+</tr>
+<tr>
+<td>University of Wisconsin–Madison</td>
+<td>Per-semester schedule PDFs</td>
+<td>112</td>
+</tr>
+<tr>
+<td>University of California, Los Angeles</td>
+<td>JSON fee API behind a web page</td>
+<td>54</td>
+</tr>
+<tr>
+<td>University of Illinois Urbana-Champaign</td>
+<td>Registrar HTML tables</td>
+<td>40</td>
+</tr>
+<tr>
+<td>University of Minnesota–Twin Cities</td>
+<td>Historic tuition PDF</td>
+<td>40</td>
+</tr>
+<tr>
+<td>Indiana University Bloomington</td>
+<td>Biennial fee PDFs</td>
+<td>20</td>
+</tr>
+<tr>
+<td>University of Iowa · Iowa State University</td>
+<td>State legislative agency PDF</td>
+<td>20 each</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The whole pipeline is one Colab notebook driven by a single config file, <code>config/sources.json</code>:</p>
+<ol class="steps">
+  <li><strong>Configure.</strong> Each source lists its document URLs by fiscal year and how to read them, so adding a university is a config change, not new code.</li>
+  <li><strong>Download politely.</strong> A shared client caches every document, checks <code>robots.txt</code> before each university request, retries failures and waits 1.5 seconds between requests to the same site. BLS’s official Public Data API is the one documented exception to the crawler rules.</li>
+  <li><strong>Detect and read.</strong> Each response is identified (text PDF, scanned PDF, HTML table, dynamic page, JSON) and sent to a reader; two config-driven readers handle rate tables in PDFs and registrar pages.</li>
+  <li><strong>Build.</strong> Every record lands in one schema — university × fiscal year × level × enrollment × residency × program × rate type — and is joined to CPI averaged July–June to match university fiscal years.</li>
+</ol>
+
+<figure>
+  <img src="coverage-heatmap.png" alt="Heatmap of rows per university and fiscal year with documented gaps boxed in red">
+  <figcaption>Coverage by university and year. Boxed cells are documented gaps where no document was published or configured, not scraper failures.</figcaption>
+</figure>
+
+<h3>Things that broke, and what we changed</h3>
+<ul>
+<li><strong>A scanned PDF.</strong> UMD’s FY2019 schedule is an image, so we used a text copy published by the University System of Maryland.</li>
+<li><strong>Numbers split by PDF extraction.</strong> The Iowa table came out as <code>7 ,486</code>. We join split digits, but only for the two Iowa sources, because the same rule could merge real values elsewhere.</li>
+<li><strong><code>N/A</code> in a price column.</strong> A Purdue line such as <code>Resident N/A $12,992</code> used to be dropped whole, losing the year that did have a price. Now <code>N/A</code> keeps its column position.</li>
+<li><strong>Silent guessing.</strong> When the UIUC reader couldn’t find an entering cohort’s row, it fell back to the first row of the table. It now fails loudly instead: a missing value is better than a wrong one.</li>
+</ul>
+<h2>Cleaning without guessing</h2>
+<p>Our pilot taught us the most important rule of the project. A first cleaning pass merged full-time and part-time rows that shared a printed rate and deleted program rows that matched the general rate, and both choices changed the answer. From then on:</p>
+<ol>
+<li><strong>Never impute.</strong> A blank is filled only when the source document itself states the value, and every change is logged.</li>
+<li><strong>Flag, don’t delete.</strong> Unusual records stay in the data with a flag.</li>
+<li><strong>Exclude only for a logged reason.</strong></li>
+</ol>
+<div class="stats">
+  <div class="stat"><div class="num">1,971</div><div class="label">records scraped</div></div>
+  <div class="stat"><div class="num red">13</div><div class="label">excluded, each with a logged reason</div></div>
+  <div class="stat"><div class="num gold">11</div><div class="label">blanks filled from the source text</div></div>
+  <div class="stat"><div class="num">0</div><div class="label">values imputed</div></div>
+</div>
+
+<p>The 13 exclusions are one price printed as $0 and 12 records repeated across overlapping UMD documents. Four records with <em>conflicting</em> prices for the same observation are kept and flagged rather than resolved by picking one. Before the file is saved, 24 hard checks must pass: every scraped record is kept or excluded exactly once, prices are unchanged from the scrape, real change equals (1 + nominal) / (1 + CPI) − 1 on every row, and CPI-based values exist only for years with 12 published months.</p>
+<h2>What this data can’t tell you</h2>
+<div class="limits">
+  <div class="limit"><strong>List price ≠ net price</strong>Grants, scholarships and discounts aren’t included, so this says nothing about what a typical student pays.</div>
+  <div class="limit"><strong>Ten public flagships</strong>Eight are in the Midwest. Results don’t generalize to private, community or for-profit colleges.</div>
+  <div class="limit"><strong>Unequal weight</strong>Michigan and Maryland make up about three quarters of the records, which is why we compare at the series level.</div>
+  <div class="limit"><strong>Not every price compares</strong>Rates are per credit, per semester, per year or per program, and some include fees. We compare growth, never dollar levels across types.</div>
+  <div class="limit"><strong>Gaps and breaks</strong>Purdue (FY2017, 2020, 2021, 2026), UCLA (FY2017) and UW–Madison (FY2021–22) have gaps; Iowa State’s nonresident series changes basis in FY2026.</div>
+  <div class="limit"><strong>No full 2026 yet</strong>BLS never published October 2025 CPI, so FY2026 has no inflation-adjusted values.</div>
+</div>
+
+<h2>Takeaways for anyone building a dataset like this</h2>
+<ol>
+<li><strong>The schema is the product.</strong> Defining “one published price” precisely is what made ten very different sources comparable.</li>
+<li><strong>Fail loudly.</strong> Every silent fallback we found was hiding a wrong number.</li>
+<li><strong>Cleaning choices are analysis choices.</strong> Logging and flagging kept the results honest when tidying the table would have changed them.</li>
+<li><strong>Compare like with like.</strong> Same series, same years, same inflation window. Our first summary mixed tuition through FY2026 with CPI through FY2025 and looked more dramatic than it should have.</li>
+</ol>
+  </main>
+  <footer class="site-footer">
+    <p>Tuition data: official schedules from each university and the Iowa Legislative Services Agency. Inflation: U.S. Bureau of Labor Statistics, CPI-U (CUUR0000SA0). AI disclosure: we used Claude (Anthropic) to help draft and debug pipeline code and to edit this post; every number comes from our notebook output and was checked against the source documents.</p>
+  </footer>
+</body>
+</html>
